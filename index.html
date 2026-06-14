@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تبويب الإيرادات المستحقة كعملاء في القوائم المالية - IFRS 15</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0a1628;
+  --navy2:#0f2040;
+  --navy3:#162a52;
+  --navy4:#1d3561;
+  --accent:#2b6cb0;
+  --accent2:#3182ce;
+  --accent3:#63b3ed;
+  --gold:#f6c90e;
+  --gold2:#d4a017;
+  --teal:#38b2ac;
+  --teal2:#4fd1c7;
+  --red:#fc8181;
+  --green:#68d391;
+  --white:#f0f6ff;
+  --white2:#dbe8f8;
+  --muted:#8ba5c8;
+  --border:rgba(99,179,237,0.2);
+  --border2:rgba(99,179,237,0.4);
+  --card:rgba(15,32,64,0.85);
+  --card2:rgba(22,42,82,0.9);
+}
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:'Cairo',sans-serif;
+  font-size:16px;
+  line-height:1.8;
+  direction:rtl;
+  text-align:right;
+}
+a{color:var(--accent3);text-decoration:none}
+
+/* TOP BANNER */
+.top-banner{
+  background:linear-gradient(135deg,#050d1f 0%,#0a1a38 50%,#0d2145 100%);
+  border-bottom:2px solid var(--gold);
+  padding:10px 2rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+.top-banner .org{font-size:13px;color:var(--gold);font-weight:600;letter-spacing:0.5px}
+.top-banner .std{font-size:12px;color:var(--muted);background:rgba(99,179,237,0.1);padding:4px 12px;border-radius:20px;border:1px solid var(--border)}
+
+/* HERO */
+.hero{
+  background:linear-gradient(160deg,#050d1f 0%,#0c1f42 40%,#0f2848 100%);
+  padding:4rem 2rem 3rem;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-60px;right:-60px;
+  width:300px;height:300px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(43,108,176,0.15) 0%,transparent 70%);
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  bottom:-80px;left:-40px;
+  width:250px;height:250px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(246,201,14,0.08) 0%,transparent 70%);
+}
+.hero-badge{
+  display:inline-block;
+  background:rgba(246,201,14,0.12);
+  border:1px solid rgba(246,201,14,0.4);
+  color:var(--gold);
+  padding:6px 20px;border-radius:30px;
+  font-size:13px;font-weight:600;
+  margin-bottom:1.5rem;
+  letter-spacing:0.5px;
+}
+.hero h1{
+  font-size:clamp(22px,4vw,36px);
+  font-weight:900;
+  color:#fff;
+  line-height:1.4;
+  margin-bottom:1rem;
+  position:relative;z-index:1;
+}
+.hero h1 span{color:var(--accent3)}
+.hero-sub{
+  font-size:16px;color:var(--white2);
+  max-width:700px;margin:0 auto 2rem;
+  position:relative;z-index:1;
+}
+.hero-meta{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:2rem;
+  position:relative;z-index:1;
+}
+.hero-meta-item{text-align:center}
+.hero-meta-item .val{font-size:22px;font-weight:700;color:var(--accent3)}
+.hero-meta-item .lbl{font-size:12px;color:var(--muted)}
+
+/* NAV PILLS */
+.nav-pills{
+  background:var(--navy2);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  display:flex;
+  gap:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-pills::-webkit-scrollbar{display:none}
+.nav-pill{
+  padding:14px 20px;
+  font-size:13px;
+  color:var(--muted);
+  cursor:pointer;
+  white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:all 0.2s;
+  font-family:'Cairo',sans-serif;
+}
+.nav-pill:hover,.nav-pill.active{color:var(--accent3);border-bottom-color:var(--accent3)}
+
+/* CONTENT */
+.container{max-width:1000px;margin:0 auto;padding:2rem}
+.section{margin-bottom:3rem}
+.section-header{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:1.5rem;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+.section-num{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.section-title{font-size:20px;font-weight:700;color:var(--accent3)}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.card{
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.25rem;
+  transition:border-color 0.2s;
+}
+.card:hover{border-color:var(--border2)}
+.card-icon{font-size:28px;margin-bottom:10px}
+.card-title{font-size:15px;font-weight:700;color:var(--accent3);margin-bottom:8px}
+.card-body{font-size:14px;color:var(--white2);line-height:1.7}
+
+/* 5-STEP MODEL */
+.steps-list{display:flex;flex-direction:column;gap:12px}
+.step-item{
+  display:flex;align-items:flex-start;gap:16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1rem 1.25rem;
+  position:relative;
+}
+.step-item::before{
+  content:'';
+  position:absolute;
+  right:0;top:0;bottom:0;
+  width:3px;
+  background:var(--accent);
+  border-radius:0 10px 10px 0;
+}
+.step-n{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;color:#fff;
+  flex-shrink:0;
+}
+.step-content{flex:1}
+.step-label{font-size:13px;color:var(--muted);margin-bottom:3px}
+.step-text{font-size:15px;font-weight:600;color:var(--white)}
+.step-desc{font-size:13px;color:var(--white2);margin-top:4px}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:500px}
+thead tr{background:var(--navy3)}
+thead th{
+  padding:12px 14px;font-size:13px;font-weight:700;
+  color:var(--accent3);text-align:right;
+  border-bottom:2px solid var(--accent);
+  white-space:nowrap;
+}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(15,32,64,0.5)}
+tbody tr:hover{background:rgba(43,108,176,0.1)}
+td{padding:11px 14px;font-size:14px;color:var(--white2);text-align:right}
+td strong{color:var(--white);font-weight:600}
+td .badge{
+  display:inline-block;padding:3px 10px;border-radius:20px;
+  font-size:11px;font-weight:600;
+}
+.badge-green{background:rgba(104,211,145,0.15);color:var(--green);border:1px solid rgba(104,211,145,0.3)}
+.badge-red{background:rgba(252,129,129,0.15);color:var(--red);border:1px solid rgba(252,129,129,0.3)}
+.badge-gold{background:rgba(246,201,14,0.12);color:var(--gold);border:1px solid rgba(246,201,14,0.3)}
+.badge-blue{background:rgba(99,179,237,0.12);color:var(--accent3);border:1px solid rgba(99,179,237,0.3)}
+
+/* COMPARISON BOXES */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.compare-grid{grid-template-columns:1fr}}
+.compare-box{
+  border-radius:12px;
+  padding:1.5rem;
+  border:2px solid;
+}
+.compare-box.asset{
+  background:rgba(56,178,172,0.07);
+  border-color:rgba(56,178,172,0.4);
+}
+.compare-box.receivable{
+  background:rgba(246,201,14,0.06);
+  border-color:rgba(246,201,14,0.35);
+}
+.compare-box .cb-title{
+  font-size:16px;font-weight:700;
+  margin-bottom:1rem;padding-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.compare-box.asset .cb-title{color:var(--teal2)}
+.compare-box.receivable .cb-title{color:var(--gold)}
+.compare-box ul{list-style:none;padding:0}
+.compare-box ul li{
+  font-size:14px;color:var(--white2);
+  padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  display:flex;align-items:flex-start;gap:8px;
+}
+.compare-box ul li::before{content:'◆';font-size:8px;margin-top:6px;flex-shrink:0}
+.compare-box.asset ul li::before{color:var(--teal2)}
+.compare-box.receivable ul li::before{color:var(--gold)}
+
+/* EXAMPLE BOXES */
+.example-box{
+  background:rgba(10,22,40,0.9);
+  border:1px solid var(--border2);
+  border-right:4px solid var(--accent);
+  border-radius:10px;
+  padding:1.5rem;
+  margin-bottom:1.5rem;
+}
+.example-box .ex-title{
+  font-size:15px;font-weight:700;color:var(--gold);
+  margin-bottom:1rem;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.example-box .ex-title span{
+  background:rgba(246,201,14,0.15);
+  border-radius:20px;padding:2px 12px;
+  font-size:12px;
+}
+.calc-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;
+  border-bottom:1px dashed rgba(99,179,237,0.15);
+  font-size:14px;
+}
+.calc-row:last-child{border-bottom:none}
+.calc-row .k{color:var(--white2)}
+.calc-row .v{font-weight:600;color:var(--white);font-family:monospace;font-size:15px}
+.calc-row.total{border-top:2px solid var(--accent);padding-top:12px;margin-top:8px}
+.calc-row.total .k{color:var(--accent3);font-weight:700}
+.calc-row.total .v{color:var(--gold);font-size:17px}
+
+/* JOURNAL */
+.journal{
+  background:#050d1f;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1.25rem;
+  margin-top:1rem;
+  font-family:monospace;
+}
+.journal-title{font-size:12px;color:var(--muted);margin-bottom:10px;font-family:'Cairo',sans-serif}
+.j-row{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}
+.j-dr{color:var(--teal2)}
+.j-cr{color:var(--white2);padding-right:2rem}
+.j-amt{color:var(--gold);letter-spacing:1px}
+.j-sep{border:none;border-top:1px dashed var(--border);margin:8px 0}
+
+/* CONDITIONS */
+.conditions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.cond-item{
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-top:3px solid var(--teal);
+  border-radius:10px;
+  padding:1.1rem;
+}
+.cond-num{font-size:24px;font-weight:900;color:var(--teal2);margin-bottom:6px}
+.cond-title{font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px}
+.cond-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* DISCLOSURE TABLE */
+.disc-item{
+  display:flex;gap:14px;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  align-items:flex-start;
+}
+.disc-item:last-child{border-bottom:none}
+.disc-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(43,108,176,0.2);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.disc-content{flex:1}
+.disc-title{font-size:14px;font-weight:700;color:var(--accent3);margin-bottom:4px}
+.disc-desc{font-size:13px;color:var(--white2)}
+
+/* CONCLUSIONS */
+.conclusion-list{display:flex;flex-direction:column;gap:10px}
+.conc-item{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1rem 1.25rem;
+}
+.conc-check{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(104,211,145,0.15);
+  border:1px solid rgba(104,211,145,0.4);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--green);font-size:14px;
+  flex-shrink:0;
+}
+.conc-text{font-size:14px;color:var(--white2);line-height:1.7}
+
+/* REFS */
+.ref-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;color:var(--white2);
+}
+.ref-item:last-child{border-bottom:none}
+.ref-num{
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(43,108,176,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:var(--accent3);
+  flex-shrink:0;
+}
+
+/* FOOTER */
+footer{
+  background:linear-gradient(135deg,#050d1f 0%,#0a1628 100%);
+  border-top:2px solid var(--gold2);
+  padding:2.5rem 2rem 1.5rem;
+  text-align:center;
+}
+.footer-logo{
+  font-size:20px;font-weight:900;color:#fff;
+  margin-bottom:6px;
+}
+.footer-logo span{color:var(--gold)}
+.footer-title{font-size:14px;color:var(--muted);margin-bottom:1.5rem}
+.footer-divider{
+  width:80px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+  margin:1.5rem auto;
+}
+.footer-sig{
+  font-size:22px;font-weight:900;color:var(--white);
+  margin-bottom:6px;letter-spacing:0.5px;
+}
+.footer-role{font-size:14px;color:var(--accent3);font-weight:600;margin-bottom:4px}
+.footer-org{font-size:13px;color:var(--gold);margin-bottom:1.5rem}
+.footer-copy{font-size:12px;color:var(--muted)}
+.footer-gold-line{
+  width:120px;height:1px;
+  background:var(--gold2);
+  margin:1rem auto 0;
+  opacity:0.5;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .container{padding:1.5rem 1rem}
+  .hero{padding:2.5rem 1rem 2rem}
+  .hero h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BANNER -->
+<div class="top-banner">
+  <div class="org">المنظومة الحديثة للإدارة المالية</div>
+  <div class="std">IFRS 15 — الإيراد من العقود مع العملاء</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">بحث علمي مهني</div>
+  <h1>تبويب <span>الإيرادات المستحقة</span> كعملاء<br>في القوائم المالية</h1>
+  <p class="hero-sub">توقيت الاعتراف بالإيراد عند تجاوز قيمة المُنفَّذ من العقود أصلَ العقد — وفق IFRS 15</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="val">IFRS 15</div><div class="lbl">المعيار الحاكم</div></div>
+    <div class="hero-meta-item"><div class="val">5</div><div class="lbl">خطوات النموذج</div></div>
+    <div class="hero-meta-item"><div class="val">9</div><div class="lbl">محاور البحث</div></div>
+    <div class="hero-meta-item"><div class="val">2025</div><div class="lbl">إصدار</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-pills">
+  <div class="nav-pill active">المقدمة</div>
+  <div class="nav-pill">النموذج الخماسي</div>
+  <div class="nav-pill">التبويب</div>
+  <div class="nav-pill">تجاوز أصل العقد</div>
+  <div class="nav-pill">أمثلة</div>
+  <div class="nav-pill">الإفصاح</div>
+  <div class="nav-pill">التوصيات</div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <!-- SECTION 1: INTRO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">١</div>
+      <div class="section-title">المقدمة وإشكالية البحث</div>
+    </div>
+    <p style="color:var(--white2);font-size:15px;line-height:1.9;margin-bottom:1.5rem">
+      تُعدّ مسألة الاعتراف بالإيراد من أكثر القضايا المحاسبية تعقيداً في الممارسة المهنية المعاصرة، لا سيما في ظل تنوع العقود وتطور النماذج التجارية. جاء المعيار الدولي <strong>IFRS 15</strong> ليوحِّد قواعد الاعتراف بالإيراد ويُرسي إطاراً قائماً على مبدأ نقل السيطرة. ومن أبرز الإشكاليات العملية: التبويب الصحيح للمبالغ المستحقة في الميزانية العمومية، ومعالجة الحالات التي تتجاوز فيها الأعمال المنفَّذة القيمةَ الأصلية للعقد.
+    </p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <div class="card-title">إشكالية التبويب</div>
+        <div class="card-body">هل تُصنَّف الإيرادات المستحقة ضمن «أصول العقد» أم «الذمم المدينة»؟ وما الحد الفاصل بين الحالتين؟</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <div class="card-title">إشكالية التجاوز</div>
+        <div class="card-body">كيف يُعالَج الإيراد حين تتجاوز قيمة الأعمال المنفَّذة أصل العقد نتيجة أعمال إضافية أو تعديلات في النطاق؟</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <div class="card-title">متطلبات الإفصاح</div>
+        <div class="card-body">ما الإفصاحات الكمية والنوعية الواجبة في القوائم المالية عن هذه البنود وفق الفقرات 110-129؟</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: 5-STEP MODEL -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">٢</div>
+      <div class="section-title">نموذج الخمس خطوات — IFRS 15</div>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:1.2rem">يرتكز المعيار على نموذج متكامل يحدد مبلغ وتوقيت الاعتراف بالإيراد:</p>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-n">١</div>
+        <div class="step-content">
+          <div class="step-label">الخطوة الأولى</div>
+          <div class="step-text">تحديد العقد مع العميل</div>
+          <div class="step-desc">يُشترط أن يكون العقد مكتوباً أو شفهياً أو ضمنياً، مع وجود حقوق وموجبات قانونية قابلة للتنفيذ، واحتمالية تحصيل المقابل.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-n">٢</div>
+        <div class="step-content">
+          <div class="step-label">الخطوة الثانية</div>
+          <div class="step-text">تحديد التزامات الأداء المنفصلة</div>
+          <div class="step-desc">تُحدَّد كل سلعة أو خدمة متميزة كالتزام أداء مستقل، وهو الأساس لتوزيع الإيراد وتحديد توقيت الاعتراف به.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-n">٣</div>
+        <div class="step-content">
+          <div class="step-label">الخطوة الثالثة</div>
+          <div class="step-text">تحديد سعر المعاملة الكلي</div>
+          <div class="step-desc">يشمل المكوّن الثابت والمتغير (خصومات، حوافز، مدفوعات احتمالية)، مع مراعاة قيد الإيراد المتغير (Constraint).</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-n">٤</div>
+        <div class="step-content">
+          <div class="step-label">الخطوة الرابعة</div>
+          <div class="step-text">تخصيص السعر على التزامات الأداء</div>
+          <div class="step-desc">يُوزَّع سعر المعاملة على كل التزام أداء بنسبة أسعاره المستقلة (Standalone Selling Prices).</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-n">٥</div>
+        <div class="step-content">
+          <div class="step-label">الخطوة الخامسة</div>
+          <div class="step-text">الاعتراف بالإيراد عند استيفاء الالتزام</div>
+          <div class="step-desc">يُعترف بالإيراد إما في لحظة نقل السيطرة (Point in Time) أو على مدار الزمن (Over Time) — وهو المحدد الأساسي للتبويب.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CLASSIFICATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">٣</div>
+      <div class="section-title">التبويب في القوائم المالية: أصل العقد مقابل الذمم المدينة</div>
+    </div>
+    <div class="compare-grid" style="margin-bottom:1.5rem">
+      <div class="compare-box asset">
+        <div class="cb-title">📦 أصل العقد (Contract Asset) — الفقرة 107</div>
+        <ul>
+          <li>حق مشروط بأداء التزامات مستقبلية</li>
+          <li>تم استيفاء جزء من الالتزامات فقط</li>
+          <li>لا يوجد حق قانوني غير مشروط بالمطالبة</li>
+          <li>يظهر كبند مستقل في الأصول المتداولة</li>
+          <li>يخضع لنموذج الخسائر الائتمانية IFRS 9</li>
+        </ul>
+      </div>
+      <div class="compare-box receivable">
+        <div class="cb-title">💰 الذمم المدينة / العملاء — الفقرة 108</div>
+        <ul>
+          <li>حق غير مشروط بمجرد حلول أجل الدفع</li>
+          <li>اكتملت جميع التزامات الأداء</li>
+          <li>حق قانوني نافذ للمطالبة بالسداد</li>
+          <li>يظهر ضمن الذمم المدينة التجارية</li>
+          <li>يخضع لمخصص الديون المشكوك فيها</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>وجه المقارنة</th>
+            <th>أصل العقد</th>
+            <th>الذمم المدينة (العملاء)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>طبيعة الحق</strong></td>
+            <td><span class="badge badge-blue">مشروط بأداء مستقبلي</span></td>
+            <td><span class="badge badge-green">غير مشروط — يستحق بحلول الأجل</span></td>
+          </tr>
+          <tr>
+            <td><strong>اكتمال الأداء</strong></td>
+            <td>جزئي — التزامات قائمة</td>
+            <td>كلي — لا التزامات باقية</td>
+          </tr>
+          <tr>
+            <td><strong>الموقع في الميزانية</strong></td>
+            <td>أصول متداولة — بند مستقل</td>
+            <td>ذمم مدينة تجارية</td>
+          </tr>
+          <tr>
+            <td><strong>خطر العكس</strong></td>
+            <td><span class="badge badge-red">خطر أداء + ائتماني</span></td>
+            <td><span class="badge badge-gold">خطر ائتماني فقط</span></td>
+          </tr>
+          <tr>
+            <td><strong>قابلية الفسخ</strong></td>
+            <td>قد يُفسخ العقد</td>
+            <td>الحق مؤكد قانونياً</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 4: EXCEEDING CONTRACT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">٤</div>
+      <div class="section-title">الاعتراف بالإيراد عند تجاوز قيمة المنفَّذ أصل العقد</div>
+    </div>
+    <p style="color:var(--white2);font-size:14px;margin-bottom:1.5rem">يحدث ذلك حين تُنجز المنشأة أعمالاً تتخطى قيمتها القيمة الأصلية للعقد، سواء بسبب:</p>
+    <div class="cards-grid" style="margin-bottom:1.5rem">
+      <div class="card">
+        <div class="card-title">📝 أوامر التغيير</div>
+        <div class="card-body">تعديل رسمي في نطاق العقد أو سعره بموافقة الطرفين (Change Orders)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">⚖️ الادعاءات</div>
+        <div class="card-body">مطالبة المقاول بمبالغ إضافية نتيجة ظروف طارئة غير متوقعة (Claims)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">🏆 الحوافز والمكافآت</div>
+        <div class="card-body">مبالغ إضافية عند تحقيق معايير أداء محددة مسبقاً (Incentive Payments)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 تعديلات الأسعار</div>
+        <div class="card-body">ارتفاع الأسعار المتفق عليه بموجب بنود التصاعد التعاقدي (Escalation)</div>
+      </div>
+    </div>
+
+    <div style="background:rgba(10,22,40,0.9);border:1px solid var(--border2);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem">
+      <div style="font-size:16px;font-weight:700;color:var(--accent3);margin-bottom:1rem;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        ثلاث طرق لمعالجة تعديلات العقود — الفقرات 18-21
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>الطريقة</th><th>الشرط</th><th>المعالجة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>عقد جديد مستقل</strong></td>
+              <td>إضافة سلع/خدمات متميزة بسعرها المستقل الحقيقي</td>
+              <td><span class="badge badge-green">إيراد مستقل لكل عقد</span></td>
+            </tr>
+            <tr>
+              <td><strong>إنهاء القائم + جديد</strong></td>
+              <td>الباقي متميز لكن السعر لا يعكس القيمة المستقلة</td>
+              <td><span class="badge badge-gold">إعادة توزيع مستقبلية</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cumulative Catch-Up</strong></td>
+              <td>السلع/الخدمات غير متميزة (كعقود المقاولات)</td>
+              <td><span class="badge badge-blue">تعديل تراكمي فوري</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <div style="font-size:15px;font-weight:700;color:var(--white);margin-bottom:1rem">شروط الاعتراف بالإيراد فيما تجاوز أصل العقد — الفقرة 53</div>
+      <div class="conditions-grid">
+        <div class="cond-item">
+          <div class="cond-num">01</div>
+          <div class="cond-title">الاحتمالية العالية</div>
+          <div class="cond-desc">من المرجح جداً ألا يُعكس الإيراد المعترف به لاحقاً</div>
+        </div>
+        <div class="cond-item">
+          <div class="cond-num">02</div>
+          <div class="cond-title">موافقة العميل</div>
+          <div class="cond-desc">صريحة أو ضمنية على الأعمال الإضافية المنجزة</div>
+        </div>
+        <div class="cond-item">
+          <div class="cond-num">03</div>
+          <div class="cond-title">قياس موثوق</div>
+          <div class="cond-desc">إمكانية تقدير القيمة الإضافية بشكل موثوق ومعقول</div>
+        </div>
+        <div class="cond-item">
+          <div class="cond-num">04</div>
+          <div class="cond-title">لا قيود قانونية</div>
+          <div class="cond-desc">لا يمنع القانون أو العقد من المطالبة بالزيادة</div>
+        </div>
+        <div class="cond-item">
+          <div class="cond-num">05</div>
+          <div class="cond-title">وضوح الإلزام</div>
+          <div class="cond-desc">العميل ملزم قانونياً أو أخلاقياً بالسداد</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: EXAMPLES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">٥</div>
+      <div class="section-title">أمثلة تطبيقية وقيود محاسبية</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-title">📐 مثال (1) — عقد مقاولات بأعمال إضافية مؤكدة <span>Cumulative Catch-Up</span></div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:1rem">أبرمت شركة الأمل للمقاولات عقداً لإنشاء مبنى بقيمة 10,000,000 ج.م. أنجزت تكاليف 8,000,000 من أصل 9,000,000 تقديرية. صدر أمر تغيير معتمد بقيمة 1,500,000 ج.م مع تعديل التكاليف إلى 10,000,000 ج.م.</p>
+      <div class="calc-row"><span class="k">قيمة العقد الأصلي</span><span class="v">10,000,000 ج.م</span></div>
+      <div class="calc-row"><span class="k">أمر التغيير المعتمد</span><span class="v">+ 1,500,000 ج.م</span></div>
+      <div class="calc-row"><span class="k">إجمالي قيمة العقد المعدَّل</span><span class="v">11,500,000 ج.م</span></div>
+      <div class="calc-row"><span class="k">التكاليف الفعلية ÷ التكاليف التقديرية</span><span class="v">8,000,000 ÷ 10,000,000</span></div>
+      <div class="calc-row"><span class="k">نسبة الإنجاز</span><span class="v">80%</span></div>
+      <div class="calc-row total"><span class="k">الإيراد المستحق الاعتراف به</span><span class="v">9,200,000 ج.م</span></div>
+      <div class="journal">
+        <div class="journal-title">القيد المحاسبي — إثبات الإيراد</div>
+        <div class="j-row"><span class="j-dr">من ح/ أصل العقد</span><span class="j-amt">9,200,000</span></div>
+        <hr class="j-sep">
+        <div class="j-row"><span class="j-cr" style="padding-right:3rem">إلى ح/ إيراد العقود</span><span class="j-amt">9,200,000</span></div>
+        <hr class="j-sep">
+        <div class="j-row"><span class="j-dr">من ح/ تكلفة إيراد العقود</span><span class="j-amt">8,000,000</span></div>
+        <hr class="j-sep">
+        <div class="j-row"><span class="j-cr" style="padding-right:3rem">إلى ح/ التكاليف المتراكمة</span><span class="j-amt">8,000,000</span></div>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-title">⚖️ مثال (2) — ادعاء غير مؤكد <span>Variable Consideration</span></div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:1rem">قدّمت شركة ادعاءً (Claim) بـ 2,000,000 ج.م نتيجة ظروف موقع طارئة. لم يوافق العميل رسمياً. تقدِّر الشركة احتمال القبول بـ 70%.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>السيناريو</th><th>القيمة</th><th>الاحتمال</th><th>القيمة المرجَّحة</th></tr></thead>
+          <tbody>
+            <tr><td>قبول الادعاء كاملاً</td><td>2,000,000</td><td><span class="badge badge-green">70%</span></td><td><strong>1,400,000</strong></td></tr>
+            <tr><td>رفض الادعاء</td><td>صفر</td><td><span class="badge badge-red">30%</span></td><td>صفر</td></tr>
+            <tr><td colspan="3" style="font-weight:700;color:var(--accent3)">المبلغ المدرَج في الإيراد (Most Likely / Expected Value)</td><td><strong style="color:var(--gold)">1,400,000 ج.م</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:1rem">⚠️ يُعترف فقط بالمبلغ الذي يكون «من المرجح جداً» ألا يُعكس. الباقي (600,000) يُكشف في الإيضاحات ولا يدخل الإيراد.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 6: PRESENTATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">٦</div>
+      <div class="section-title">التبويب في قائمة المركز المالي</div>
+    </div>
+    <div class="tbl-wrap" style="margin-bottom:1.5rem">
+      <table>
+        <thead><tr><th>البند</th><th>الموقع في الميزانية</th><th>الشرط</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>أصول العقد</strong></td>
+            <td>أصول متداولة — بند مستقل</td>
+            <td><span class="badge badge-blue">أداء جزئي + حق مشروط</span></td>
+          </tr>
+          <tr>
+            <td><strong>الذمم المدينة</strong></td>
+            <td>أصول متداولة — ذمم تجارية</td>
+            <td><span class="badge badge-green">حق غير مشروط</span></td>
+          </tr>
+          <tr>
+            <td><strong>التزامات العقد</strong></td>
+            <td>خصوم متداولة</td>
+            <td><span class="badge badge-gold">استلام مقدم قبل الأداء</span></td>
+          </tr>
+          <tr>
+            <td><strong>الإيراد المقيَّد</strong></td>
+            <td>لا يظهر في القوائم</td>
+            <td><span class="badge badge-red">إيضاحات فقط</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:1.5rem">
+      <div style="font-size:14px;font-weight:700;color:var(--muted);margin-bottom:1rem;text-align:center">نموذج: الأصول المتداولة في الميزانية العمومية (ج.م)</div>
+      <div class="calc-row"><span class="k">النقدية وما يعادلها</span><span class="v">500,000</span></div>
+      <div class="calc-row"><span class="k">الاستثمارات قصيرة الأجل</span><span class="v">200,000</span></div>
+      <div class="calc-row"><span class="k">الذمم المدينة التجارية (العملاء - صافي)</span><span class="v">3,500,000</span></div>
+      <div class="calc-row" style="border-right:3px solid var(--teal);padding-right:10px"><span class="k" style="color:var(--teal2)"><strong>أصول العقد — الجزء المتداول ★</strong></span><span class="v" style="color:var(--teal2)">1,200,000</span></div>
+      <div class="calc-row"><span class="k">المخزون</span><span class="v">800,000</span></div>
+      <div class="calc-row"><span class="k">مصروفات مدفوعة مقدماً</span><span class="v">150,000</span></div>
+      <div class="calc-row total"><span class="k">إجمالي الأصول المتداولة</span><span class="v">6,350,000</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: DISCLOSURES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">٧</div>
+      <div class="section-title">متطلبات الإفصاح — الفقرات 110-129</div>
+    </div>
+    <div>
+      <div class="disc-item">
+        <div class="disc-icon">📊</div>
+        <div class="disc-content">
+          <div class="disc-title">تحليل الإيراد (الفقرة 114)</div>
+          <div class="disc-desc">جدول تصنيف الإيراد حسب: نوع السلع/الخدمات، المنطقة الجغرافية، نوع العقد (ثابت/متغير)، مدة العقد (قصير/طويل الأجل)</div>
+        </div>
+      </div>
+      <div class="disc-item">
+        <div class="disc-icon">🔄</div>
+        <div class="disc-content">
+          <div class="disc-title">حركة أصول والتزامات العقود (الفقرة 118)</div>
+          <div class="disc-desc">رصيد أول المدة + الإضافات − المحوَّل إلى ذمم مدينة − خسائر الائتمان = رصيد آخر المدة</div>
+        </div>
+      </div>
+      <div class="disc-item">
+        <div class="disc-icon">⏱️</div>
+        <div class="disc-content">
+          <div class="disc-title">التزامات الأداء الباقية (الفقرة 120)</div>
+          <div class="disc-desc">المبالغ المخصصة لالتزامات أداء لم تُستوفَ بعد، مع توقيت الاعتراف بالإيراد المرتبط بها</div>
+        </div>
+      </div>
+      <div class="disc-item">
+        <div class="disc-icon">📝</div>
+        <div class="disc-content">
+          <div class="disc-title">الإفصاحات النوعية (الفقرة 122)</div>
+          <div class="disc-desc">وصف التزامات الأداء، طريقة قياس درجة الإنجاز، مدى تقييد الإيراد المتغير، الأحكام والتقديرات المحاسبية الجوهرية</div>
+        </div>
+      </div>
+      <div class="disc-item">
+        <div class="disc-icon">💡</div>
+        <div class="disc-content">
+          <div class="disc-title">الإيراد المقيَّد (Variable Consideration Constraint)</div>
+          <div class="disc-desc">الإفصاح عن طبيعة وحجم الإيراد المتغير المُقيَّد وأسباب عدم إدراجه في الإيراد المعترف به</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: CONCLUSIONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">٨</div>
+      <div class="section-title">النتائج والتوصيات</div>
+    </div>
+    <div style="font-size:15px;font-weight:700;color:var(--accent3);margin-bottom:1rem">أبرز النتائج:</div>
+    <div class="conclusion-list" style="margin-bottom:2rem">
+      <div class="conc-item">
+        <div class="conc-check">✓</div>
+        <div class="conc-text">التمييز بين «أصل العقد» و«الذمم المدينة» جوهري وليس شكلياً — ينعكس على نسب السيولة والمخاطر وتحليل المركز المالي.</div>
+      </div>
+      <div class="conc-item">
+        <div class="conc-check">✓</div>
+        <div class="conc-text">المعيار الحاسم في التبويب هو طبيعة الحق: مشروط (أصل عقد) أم غير مشروط (ذمة مدينة).</div>
+      </div>
+      <div class="conc-item">
+        <div class="conc-check">✓</div>
+        <div class="conc-text">يُجيز IFRS 15 الاعتراف بإيراد فيما تجاوز أصل العقد بشرط «الاحتمالية العالية» لعدم العكس — لا اليقين التام.</div>
+      </div>
+      <div class="conc-item">
+        <div class="conc-check">✓</div>
+        <div class="conc-text">للتعديلات على العقود ثلاث معالجات مختلفة بحسب طبيعة السلع/الخدمات المُضافة ومدى تميُّزها.</div>
+      </div>
+      <div class="conc-item">
+        <div class="conc-check">✓</div>
+        <div class="conc-text">الإفصاحات الكمية والنوعية شرط جوهري للامتثال للمعيار، لا مجرد متطلب إضافي.</div>
+      </div>
+    </div>
+    <div style="font-size:15px;font-weight:700;color:var(--gold);margin-bottom:1rem">التوصيات المهنية:</div>
+    <div class="conclusion-list">
+      <div class="conc-item">
+        <div class="conc-check" style="background:rgba(246,201,14,0.1);border-color:rgba(246,201,14,0.4);color:var(--gold)">★</div>
+        <div class="conc-text">تطوير سياسات محاسبية داخلية واضحة تُحدد معايير التمييز بين أصول العقد والذمم المدينة وتوثيقها.</div>
+      </div>
+      <div class="conc-item">
+        <div class="conc-check" style="background:rgba(246,201,14,0.1);border-color:rgba(246,201,14,0.4);color:var(--gold)">★</div>
+        <div class="conc-text">اعتماد منهجية موثقة لتقييم الاحتمالية في العقود ذات المكوّنات المتغيرة قبل إدراجها في الإيراد المعترف به.</div>
+      </div>
+      <div class="conc-item">
+        <div class="conc-check" style="background:rgba(246,201,14,0.1);border-color:rgba(246,201,14,0.4);color:var(--gold)">★</div>
+        <div class="conc-text">مراجعة عقود الأعمال مع الاستشارة القانونية لضمان صحة المطالبات الإضافية قبل الاعتراف المحاسبي بها.</div>
+      </div>
+      <div class="conc-item">
+        <div class="conc-check" style="background:rgba(246,201,14,0.1);border-color:rgba(246,201,14,0.4);color:var(--gold)">★</div>
+        <div class="conc-text">ربط منظومات إدارة المشاريع بالنظام المحاسبي لضمان دقة تقييم درجة الإنجاز في العقود الزمنية.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 9: REFERENCES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">٩</div>
+      <div class="section-title">المراجع والمصادر</div>
+    </div>
+    <div>
+      <div class="ref-item"><div class="ref-num">1</div><div>مجلس معايير المحاسبة الدولية (IASB): المعيار الدولي لإعداد التقارير المالية رقم 15 «الإيراد من العقود مع العملاء»، 2014 مع تعديلات 2016.</div></div>
+      <div class="ref-item"><div class="ref-num">2</div><div>وثيقة إيضاح IFRS 15 — تفسير مجلس معايير المحاسبة الدولية (IFRIC، أبريل 2016).</div></div>
+      <div class="ref-item"><div class="ref-num">3</div><div>المعيار الدولي للتقارير المالية رقم 9 (IFRS 9) — الأدوات المالية: نموذج خسائر الائتمان المتوقعة.</div></div>
+      <div class="ref-item"><div class="ref-num">4</div><div>معيار المحاسبة الدولي رقم 8 (IAS 8): السياسات المحاسبية والتغييرات في التقديرات والأخطاء.</div></div>
+      <div class="ref-item"><div class="ref-num">5</div><div>هيئة معايير المحاسبة الأمريكية (FASB): ASC 606 — إطار متقارب مع IFRS 15.</div></div>
+      <div class="ref-item"><div class="ref-num">6</div><div>Kieso, Weygandt, Warfield: Intermediate Accounting — IFRS Edition, 4th ed., Wiley 2020.</div></div>
+      <div class="ref-item"><div class="ref-num">7</div><div>Deloitte: A Roadmap to Applying the New Revenue Recognition Standard (IFRS 15), 2023.</div></div>
+      <div class="ref-item"><div class="ref-num">8</div><div>KPMG: IFRS 15 — Revenue Issues In-Depth, 2022 Edition.</div></div>
+      <div class="ref-item"><div class="ref-num">9</div><div>PwC: IFRS 15 — Revenue from Contracts with Customers, Practical Guide, 2023.</div></div>
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">المنظومة الحديثة <span>للإدارة المالية</span></div>
+  <div class="footer-title">بحث علمي مهني — تبويب الإيرادات المستحقة كعملاء في القوائم المالية وفق IFRS 15</div>
+  <div class="footer-divider"></div>
+  <div class="footer-sig">عبد الفتاح قشطي</div>
+  <div class="footer-role">مطور نظم ورقابة مالية</div>
+  <div class="footer-org">المنظومة الحديثة للإدارة المالية</div>
+  <div class="footer-gold-line"></div>
+  <div class="footer-copy" style="margin-top:1rem">جميع الحقوق محفوظة © 2025 — إعداد وفق المعايير الدولية لإعداد التقارير المالية IFRS</div>
+</footer>
+
+</body>
+</html>
